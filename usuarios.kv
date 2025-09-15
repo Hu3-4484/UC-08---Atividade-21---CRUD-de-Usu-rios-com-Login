@@ -1,0 +1,249 @@
+#:kivy 2.1.0
+
+RootWidget:
+    LoginScreen:
+    RegisterScreen:
+    ListScreen:
+    EditScreen:
+    WelcomeScreen:
+    ResetScreen:
+
+<LoginScreen>:
+    name: 'login'
+    email_input: email_input
+    senha_input: senha_input
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 12
+        Label:
+            text: "Login"
+            font_size: '24sp'
+            size_hint_y: None
+            height: '40dp'
+        TextInput:
+            id: email_input
+            hint_text: "Email"
+            multiline: False
+            write_tab: False
+        TextInput:
+            id: senha_input
+            hint_text: "Senha"
+            multiline: False
+            password: True
+            write_tab: False
+        BoxLayout:
+            size_hint_y: None
+            height: '40dp'
+            spacing: 8
+            Button:
+                text: "Entrar"
+                on_release: root.login()
+            Button:
+                text: "Cadastrar"
+                on_release: root.go_register()
+        BoxLayout:
+            size_hint_y: None
+            height: '40dp'
+            spacing: 8
+            Button:
+                text: "Esqueci senha"
+                on_release: root.go_reset()
+            Button:
+                text: "Ver usuários"
+                on_release: app.root.get_screen('list').refresh_list(); app.root.current = 'list'
+
+<RegisterScreen>:
+    name: 'register'
+    nome_input: nome_input
+    email_input: email_input
+    senha_input: senha_input
+    senha_confirm_input: senha_confirm_input
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+        Label:
+            text: "Cadastro de Usuário"
+            font_size: '20sp'
+            size_hint_y: None
+            height: '36dp'
+        TextInput:
+            id: nome_input
+            hint_text: "Nome"
+            multiline: False
+        TextInput:
+            id: email_input
+            hint_text: "Email"
+            multiline: False
+        TextInput:
+            id: senha_input
+            hint_text: "Senha"
+            password: True
+            multiline: False
+        TextInput:
+            id: senha_confirm_input
+            hint_text: "Confirme a senha"
+            password: True
+            multiline: False
+        BoxLayout:
+            size_hint_y: None
+            height: '44dp'
+            spacing: 8
+            Button:
+                text: "Salvar"
+                on_release: root.salvar()
+            Button:
+                text: "Voltar"
+                on_release: app.root.current = 'list'
+
+<ListScreen>:
+    name: 'list'
+    search_input: search_input
+    sort_spinner: sort_spinner
+    list_container: list_container
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 10
+        spacing: 8
+        BoxLayout:
+            size_hint_y: None
+            height: '40dp'
+            spacing: 8
+            TextInput:
+                id: search_input
+                hint_text: "Buscar por nome ou email"
+                multiline: False
+                on_text: root.refresh_list()
+            Spinner:
+                id: sort_spinner
+                text: "Ordenar"
+                values: ["Ordenar", "Nome", "Email"]
+                size_hint_x: None
+                width: '120dp'
+                on_text: root.refresh_list()
+            Button:
+                text: "Novo"
+                size_hint_x: None
+                width: '80dp'
+                on_release: root.open_register()
+            Button:
+                text: "Atualizar"
+                size_hint_x: None
+                width: '100dp'
+                on_release: root.refresh_list()
+            Button:
+                text: "Voltar ao login"
+                size_hint_x: None
+                width: '120dp'
+                on_release: app.root.current = 'login'
+        ScrollView:
+            GridLayout:
+                id: list_container
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                row_default_height: '48dp'
+                row_force_default: True
+                spacing: 4
+                padding: [4,4,4,4]
+
+<EditScreen>:
+    name: 'edit'
+    nome_input: nome_input
+    email_input: email_input
+    senha_input: senha_input
+    senha_confirm_input: senha_confirm_input
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 8
+        Label:
+            text: "Editar Usuário"
+            font_size: '20sp'
+            size_hint_y: None
+            height: '36dp'
+        TextInput:
+            id: nome_input
+            hint_text: "Nome"
+            multiline: False
+        TextInput:
+            id: email_input
+            hint_text: "Email"
+            multiline: False
+        TextInput:
+            id: senha_input
+            hint_text: "Nova senha (opcional)"
+            password: True
+            multiline: False
+        TextInput:
+            id: senha_confirm_input
+            hint_text: "Confirme nova senha"
+            password: True
+            multiline: False
+        BoxLayout:
+            size_hint_y: None
+            height: '44dp'
+            spacing: 8
+            Button:
+                text: "Salvar"
+                on_release: root.salvar()
+            Button:
+                text: "Cancelar"
+                on_release: app.root.current = 'list'
+
+<WelcomeScreen>:
+    name: 'welcome'
+    welcome_label: welcome_label
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+        Label:
+            id: welcome_label
+            text: "Bem-vindo!"
+            font_size: '22sp'
+        Button:
+            text: "Sair"
+            size_hint_y: None
+            height: '44dp'
+            on_release: root.logout()
+
+<ResetScreen>:
+    name: 'reset'
+    email_input: email_input
+    senha_input: senha_input
+    senha_confirm_input: senha_confirm_input
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 8
+        Label:
+            text: "Reset de Senha"
+            font_size: '20sp'
+            size_hint_y: None
+            height: '36dp'
+        TextInput:
+            id: email_input
+            hint_text: "Email cadastrado"
+            multiline: False
+        TextInput:
+            id: senha_input
+            hint_text: "Nova senha"
+            password: True
+            multiline: False
+        TextInput:
+            id: senha_confirm_input
+            hint_text: "Confirme nova senha"
+            password: True
+            multiline: False
+        BoxLayout:
+            size_hint_y: None
+            height: '44dp'
+            spacing: 8
+            Button:
+                text: "Resetar"
+                on_release: root.reset_password()
+            Button:
+                text: "Cancelar"
+                on_release: app.root.current = 'login'
